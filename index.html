@@ -1,0 +1,2016 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>INVICTOR - Eu estou de volta ao jogo</title>
+    <meta name="description" content="Método INVICTOR - Reconstrução, disciplina e ascensão para quem decidiu voltar ao jogo. Criado por Wanderson Nogueira.">
+    <meta name="keywords" content="reconstrução pessoal, mentoria, empreendedorismo, superação, método invictor">
+    <meta property="og:title" content="INVICTOR - Eu estou de volta ao jogo">
+    <meta property="og:description" content="Um método criado por quem já venceu, já caiu e voltou mais forte.">
+    <meta property="og:type" content="website">
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --black: #0a0a0a;
+            --gold: #d4af37;
+            --white: #ffffff;
+            --gray: #1a1a1a;
+            --light-gray: #333;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background-color: var(--black);
+            color: var(--white);
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* LOADING SCREEN */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--black);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+            transition: opacity 0.5s ease;
+        }
+
+        .loading-screen.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .loading-content {
+            text-align: center;
+        }
+
+        .loading-logo {
+            font-size: 4rem;
+            font-weight: 900;
+            color: var(--gold);
+            letter-spacing: 8px;
+            margin-bottom: 2rem;
+            animation: pulse-gold 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse-gold {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.05); }
+        }
+
+        .loading-bar {
+            width: 200px;
+            height: 2px;
+            background: var(--gray);
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .loading-bar::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--gold);
+            animation: loading 1.5s ease-in-out infinite;
+        }
+
+        @keyframes loading {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        /* NAVIGATION */
+        .nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 0;
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            transition: all 0.3s ease;
+            border-bottom: 1px solid transparent;
+        }
+
+        .nav.scrolled {
+            padding: 15px 0;
+            border-bottom-color: var(--gold);
+            box-shadow: 0 5px 30px rgba(0,0,0,0.5);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--gold);
+            letter-spacing: 4px;
+            text-decoration: none;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-menu a {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-menu a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gold);
+            transition: width 0.3s ease;
+        }
+
+        .nav-menu a:hover::after {
+            width: 100%;
+        }
+
+        .nav-menu a:hover {
+            color: var(--gold);
+        }
+
+        .nav-cta {
+            padding: 12px 30px;
+            background: var(--gold);
+            color: var(--black);
+            text-decoration: none;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .nav-cta:hover {
+            background: var(--white);
+            transform: translateY(-2px);
+        }
+
+        .mobile-menu-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 10px;
+        }
+
+        .mobile-menu-toggle span {
+            width: 25px;
+            height: 2px;
+            background: var(--gold);
+            transition: all 0.3s ease;
+        }
+
+        .mobile-menu-toggle.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .mobile-menu-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .mobile-menu-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -6px);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(180deg, var(--black) 0%, var(--gray) 100%);
+            position: relative;
+            overflow: hidden;
+            padding-top: 80px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(212,175,55,0.1) 0%, transparent 70%);
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.3; }
+            50% { transform: scale(1.1); opacity: 0.5; }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 8vw, 7rem);
+            font-weight: 900;
+            letter-spacing: 8px;
+            margin-bottom: 1rem;
+            color: var(--gold);
+            text-transform: uppercase;
+            text-shadow: 0 0 30px rgba(212,175,55,0.5);
+        }
+
+        .hero .tagline {
+            font-size: clamp(1.5rem, 3vw, 2.5rem);
+            font-weight: 300;
+            margin-bottom: 2rem;
+            letter-spacing: 2px;
+        }
+
+        .hero .subheadline {
+            font-size: clamp(1.1rem, 2vw, 1.4rem);
+            max-width: 800px;
+            margin: 0 auto 2rem;
+            line-height: 1.8;
+            opacity: 0.9;
+        }
+
+        .hero .support-text {
+            font-size: clamp(1rem, 1.5vw, 1.2rem);
+            max-width: 700px;
+            margin: 0 auto 3rem;
+            opacity: 0.85;
+            line-height: 1.9;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 20px 50px;
+            background: var(--gold);
+            color: var(--black);
+            text-decoration: none;
+            font-size: 1.1rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin: 10px;
+            box-shadow: 0 10px 40px rgba(212,175,55,0.3);
+        }
+
+        .cta-button:hover {
+            background: var(--white);
+            transform: translateY(-3px);
+            box-shadow: 0 15px 50px rgba(212,175,55,0.5);
+        }
+
+        .cta-button.secondary {
+            background: transparent;
+            border: 2px solid var(--gold);
+            color: var(--gold);
+        }
+
+        .cta-button.secondary:hover {
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        /* SCROLL INDICATOR */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 3;
+        }
+
+        .scroll-indicator span {
+            display: block;
+            width: 30px;
+            height: 50px;
+            border: 2px solid var(--gold);
+            border-radius: 25px;
+            position: relative;
+        }
+
+        .scroll-indicator span::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 6px;
+            height: 6px;
+            background: var(--gold);
+            border-radius: 50%;
+            animation: scroll 2s infinite;
+        }
+
+        @keyframes scroll {
+            0% { top: 10px; opacity: 1; }
+            100% { top: 30px; opacity: 0; }
+        }
+
+        /* SECTIONS */
+        section {
+            padding: 120px 0;
+            position: relative;
+        }
+
+        section:nth-child(even) {
+            background: var(--gray);
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            text-align: center;
+            margin-bottom: 3rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gold);
+        }
+
+        .section-subtitle {
+            font-size: clamp(1.2rem, 2vw, 1.8rem);
+            text-align: center;
+            margin-bottom: 4rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0.9;
+        }
+
+        /* STATS SECTION */
+        .stats-section {
+            background: linear-gradient(135deg, var(--black) 0%, var(--gray) 100%);
+            padding: 80px 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 30px;
+        }
+
+        .stat-number {
+            font-size: 4rem;
+            font-weight: 900;
+            color: var(--gold);
+            margin-bottom: 0.5rem;
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            opacity: 0.9;
+        }
+
+        /* PARA QUEM É */
+        .target-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 4rem 0;
+        }
+
+        .target-item {
+            padding: 30px;
+            background: var(--light-gray);
+            border-left: 3px solid var(--gold);
+            transition: all 0.3s ease;
+            font-size: 1.1rem;
+        }
+
+        .target-item:hover {
+            transform: translateX(10px);
+            background: rgba(212,175,55,0.1);
+        }
+
+        .target-item::before {
+            content: '→';
+            color: var(--gold);
+            font-size: 1.5rem;
+            margin-right: 15px;
+        }
+
+        .closing-text {
+            text-align: center;
+            font-size: 1.4rem;
+            margin-top: 4rem;
+            font-style: italic;
+            color: var(--gold);
+        }
+
+        /* SOBRE O WANDERSON */
+        .about-content {
+            max-width: 900px;
+            margin: 0 auto;
+            font-size: 1.2rem;
+            line-height: 2;
+        }
+
+        .about-content p {
+            margin-bottom: 1.5rem;
+        }
+
+        .quote {
+            font-size: 1.8rem;
+            text-align: center;
+            font-style: italic;
+            color: var(--gold);
+            margin: 3rem 0;
+            padding: 2rem;
+            border-top: 1px solid var(--gold);
+            border-bottom: 1px solid var(--gold);
+        }
+
+        /* PILARES */
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            margin-top: 4rem;
+        }
+
+        .pillar-card {
+            background: var(--light-gray);
+            padding: 40px 30px;
+            text-align: center;
+            transition: all 0.4s ease;
+            border: 1px solid transparent;
+        }
+
+        .pillar-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(212,175,55,0.2);
+        }
+
+        .pillar-number {
+            font-size: 3rem;
+            color: var(--gold);
+            font-weight: 900;
+            margin-bottom: 1rem;
+        }
+
+        .pillar-title {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .pillar-description {
+            opacity: 0.85;
+            line-height: 1.8;
+        }
+
+        /* PRODUTOS */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 40px;
+            margin-top: 4rem;
+        }
+
+        .product-card {
+            background: var(--light-gray);
+            padding: 50px 40px;
+            border-top: 4px solid var(--gold);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .product-card:hover {
+            transform: scale(1.05);
+            box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: var(--gold);
+            color: var(--black);
+            padding: 5px 15px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .product-title {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--gold);
+            text-transform: uppercase;
+        }
+
+        .product-description {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        /* RESULTADOS */
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 4rem;
+        }
+
+        .result-item {
+            text-align: center;
+            padding: 30px;
+            background: rgba(212,175,55,0.05);
+            transition: all 0.3s ease;
+        }
+
+        .result-item:hover {
+            background: rgba(212,175,55,0.1);
+        }
+
+        .result-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .result-text {
+            font-size: 1.3rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* COMUNIDADE */
+        .community-section {
+            background: linear-gradient(135deg, var(--gray) 0%, var(--black) 100%);
+            padding: 100px 0;
+        }
+
+        .community-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .community-benefits {
+            text-align: left;
+            margin: 3rem 0;
+            list-style: none;
+        }
+
+        .community-benefits li {
+            margin: 1rem 0;
+            font-size: 1.1rem;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        .community-benefits li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--gold);
+            font-weight: bold;
+            font-size: 1.3rem;
+        }
+
+        /* SOCIAL LINKS */
+        .social-section {
+            text-align: center;
+            padding: 60px 0;
+            background: var(--gray);
+        }
+
+        .social-link {
+            display: inline-block;
+            padding: 15px 40px;
+            margin: 10px;
+            background: transparent;
+            border: 2px solid var(--gold);
+            color: var(--gold);
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-link:hover {
+            background: var(--gold);
+            color: var(--black);
+        }
+
+        /* DEPOIMENTOS */
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+            margin-top: 4rem;
+        }
+
+        .testimonial-card {
+            background: var(--light-gray);
+            padding: 40px;
+            border-left: 4px solid var(--gold);
+            font-style: italic;
+            position: relative;
+        }
+
+        .testimonial-card::before {
+            content: '"';
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            font-size: 4rem;
+            color: var(--gold);
+            opacity: 0.3;
+        }
+
+        .testimonial-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .testimonial-author {
+            font-size: 1rem;
+            color: var(--gold);
+            font-weight: bold;
+            font-style: normal;
+        }
+
+        /* FAQ */
+        .faq-container {
+            max-width: 900px;
+            margin: 4rem auto;
+        }
+
+        .faq-item {
+            background: var(--light-gray);
+            margin-bottom: 20px;
+            border-left: 3px solid var(--gold);
+            overflow: hidden;
+        }
+
+        .faq-question {
+            padding: 25px 30px;
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .faq-question:hover {
+            background: rgba(212,175,55,0.1);
+        }
+
+        .faq-question::after {
+            content: '+';
+            position: absolute;
+            right: 30px;
+            font-size: 2rem;
+            color: var(--gold);
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item.active .faq-question::after {
+            transform: rotate(45deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+            padding: 0 30px;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            opacity: 0.9;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 500px;
+            padding: 0 30px 25px;
+        }
+
+        /* FINAL CTA */
+        .final-cta {
+            background: linear-gradient(180deg, var(--black) 0%, var(--gray) 100%);
+            padding: 120px 0;
+            text-align: center;
+        }
+
+        .final-cta h2 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            margin-bottom: 2rem;
+            color: var(--gold);
+        }
+
+        .final-cta p {
+            font-size: 1.4rem;
+            max-width: 800px;
+            margin: 0 auto 3rem;
+            line-height: 2;
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--black);
+            padding: 60px 0 30px;
+            border-top: 1px solid var(--gold);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h3 {
+            color: var(--gold);
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 10px;
+        }
+
+        .footer-section ul li a {
+            color: var(--white);
+            text-decoration: none;
+            opacity: 0.8;
+            transition: all 0.3s ease;
+        }
+
+        .footer-section ul li a:hover {
+            opacity: 1;
+            color: var(--gold);
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid var(--light-gray);
+            opacity: 0.7;
+        }
+
+        .footer-bottom p {
+            font-size: 0.9rem;
+            margin: 5px 0;
+        }
+
+        /* BACK TO TOP BUTTON */
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: var(--gold);
+            color: var(--black);
+            border: none;
+            border-radius: 50%;
+            font-size: 1.5rem;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 999;
+            box-shadow: 0 5px 20px rgba(212,175,55,0.3);
+        }
+
+        .back-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .back-to-top:hover {
+            background: var(--white);
+            transform: translateY(-5px);
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .nav-menu {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background: rgba(10, 10, 10, 0.98);
+                flex-direction: column;
+                padding: 40px;
+                gap: 30px;
+                transition: left 0.3s ease;
+            }
+
+            .nav-menu.active {
+                left: 0;
+            }
+
+            .mobile-menu-toggle {
+                display: flex;
+            }
+
+            .nav-cta {
+                display: none;
+            }
+
+            section {
+                padding: 80px 0;
+            }
+
+            .target-grid,
+            .pillars-grid,
+            .products-grid,
+            .results-grid,
+            .testimonials-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                letter-spacing: 4px;
+            }
+
+            .cta-button {
+                padding: 18px 35px;
+                font-size: 1rem;
+                display: block;
+                margin: 10px auto;
+                max-width: 300px;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+
+            .stat-number {
+                font-size: 3rem;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .back-to-top {
+                bottom: 20px;
+                right: 20px;
+                width: 45px;
+                height: 45px;
+            }
+        }
+
+        /* ANIMATIONS */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .fade-in-up {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- LOADING SCREEN -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loading-content">
+            <div class="loading-logo">INVICTOR</div>
+            <div class="loading-bar"></div>
+        </div>
+    </div>
+
+    <!-- NAVIGATION -->
+    <nav class="nav" id="navbar">
+        <div class="nav-container">
+            <a href="#" class="nav-logo">INVICTOR</a>
+            
+            <div class="mobile-menu-toggle" id="mobileToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#sobre">Sobre</a></li>
+                <li><a href="#metodo">Método</a></li>
+                <li><a href="#pilares">Pilares</a></li>
+                <li><a href="#produtos">Produtos</a></li>
+                <li><a href="#depoimentos">Depoimentos</a></li>
+                <li><a href="#faq">FAQ</a></li>
+                <li><a href="#comunidade" class="nav-cta">Entrar no Grupo</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>INVICTOR</h1>
+            <p class="tagline">Eu estou de volta ao jogo.</p>
+            <p class="subheadline">
+                Um método criado por quem já venceu, já caiu, perdeu tudo e voltou mais forte.<br>
+                Aqui você não começa do zero. Você reativa o que nunca morreu.
+            </p>
+            <p class="support-text">
+                Se você já tentou, já caiu, já se sentiu perdido, endividado ou sem identidade, o Método INVICTOR foi criado para você. Não é motivação vazia. É estrutura, clareza e execução real.
+            </p>
+            <div>
+                <a href="#produtos" class="cta-button">Quero voltar ao jogo</a>
+                <a href="#comunidade" class="cta-button secondary">Entrar para o grupo</a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span></span>
+        </div>
+    </section>
+
+    <!-- STATS SECTION -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number">7</div>
+                    <div class="stat-label">Pilares do Método</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">5</div>
+                    <div class="stat-label">Produtos Exclusivos</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">100%</div>
+                    <div class="stat-label">Método Validado</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">∞</div>
+                    <div class="stat-label">Potencial de Recomeço</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PARA QUEM É -->
+    <section id="para-quem">
+        <div class="container">
+            <h2 class="section-
+title">Este método é para você que…</h2>
+            <div class="target-grid">
+                <div class="target-item">Já quebrou financeiramente ou emocionalmente</div>
+                <div class="target-item">Sente que perdeu a identidade, a confiança ou o rumo</div>
+                <div class="target-item">Quer reconstruir sua vida, renda e mentalidade</div>
+                <div class="target-item">Está cansado de promessas vazias e gurus irreais</div>
+                <div class="target-item">Quer método, acompanhamento e ação prática</div>
+                <div class="target-item">Sabe que pode mais, mas está travado</div>
+            </div>
+            <p class="closing-text">
+                O INVICTOR não é para curiosos.<br>
+                É para quem decidiu assumir o protagonismo da própria história.
+            </p>
+        </div>
+    </section>
+
+    <!-- QUEM É WANDERSON -->
+    <section id="sobre">
+        <div class="container">
+            <h2 class="section-title">Quem está por trás do Método INVICTOR</h2>
+            <div class="about-content">
+                <p>Meu nome é Wanderson Lucas Nogueira.</p>
+                <p>Já fui milionário antes dos 30 anos. Também já fali. Perdi mais de 2 milhões de reais, acumulei dívidas, perdi liquidez, identidade e direção.</p>
+                <p>Passei pelo fundo do poço emocional, financeiro e mental. O que me trouxe de volta não foi sorte, nem atalhos. Foi método, disciplina e reconstrução interna.</p>
+                <p>O Método INVICTOR nasce da prática, da queda real e da reconstrução verdadeira. Eu não ensino o que li em livros. Eu ensino o que vivi.</p>
+                <div class="quote">
+                    Enquanto há vida, há caminho.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- O PROBLEMA -->
+    <section id="problema">
+        <div class="container">
+            <h2 class="section-title">O problema não é falta de capacidade. É falta de estrutura.</h2>
+            <div class="about-content">
+                <p>A maioria das pessoas não falha por ser incapaz. Falha por estar desorganizada, emocionalmente esgotada e sem método.</p>
+                <p>Sem clareza, qualquer caminho parece errado. Sem identidade, qualquer queda vira desistência. Sem ordem prática, qualquer sonho vira peso.</p>
+                <p><strong>O Método INVICTOR existe para resolver isso.</strong></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- O QUE É O MÉTODO -->
+    <section id="metodo">
+        <div class="container">
+            <h2 class="section-title">O Método INVICTOR</h2>
+            <p class="section-subtitle">
+                O INVICTOR é um método de Superação, Construção e Ascensão, criado para ajudar pessoas comuns a reconstruírem a identidade, organizarem a vida financeira, validarem ofertas reais e entrarem em um ciclo sustentável de crescimento.
+            </p>
+            <p class="section-subtitle">
+                Não é teoria. Não é promessa milagrosa. <strong>É execução guiada.</strong>
+            </p>
+        </div>
+    </section>
+
+    <!-- PILARES -->
+    <section id="pilares">
+        <div class="container">
+            <h2 class="section-title">Os 7 Pilares do Método</h2>
+            <div class="pillars-grid">
+                <div class="pillar-card">
+                    <div class="pillar-number">01</div>
+                    <h3 class="pillar-title">Reconstrução da Identidade</h3>
+                    <p class="pillar-description">Fortalecer mentalidade, eliminar crenças sabotadoras e resgatar o protagonismo.</p>
+                </div>
+                <div class="pillar-card">
+                    <div class="pillar-number">02</div>
+                    <h3 class="pillar-title">Ordem Prática</h3>
+                    <p class="pillar-description">Organização da vida, rotina mínima, fluxo de caixa e clareza financeira.</p>
+                </div>
+                <div class="pillar-card">
+                    <div class="pillar-number">03</div>
+                    <h3 class="pillar-title">Poder Pessoal</h3>
+                    <p class="pillar-description">Comunicação, posicionamento, confiança e presença.</p>
+                </div>
+                <div class="pillar-card">
+                    <div class="pillar-number">04</div>
+                    <h3 class="pillar-title">Oferta e Validação</h3>
+                    <p class="pillar-description">Criação de ofertas simples, reais e vendáveis.</p>
+                </div>
+                <div class="pillar-card">
+                    <div class="pillar-number">05</div>
+                    <h3 class="pillar-title">Conversão</h3>
+                    <p class="pillar-description">Processos de vendas humanizados, éticos e eficientes.</p>
+                </div>
+                <div class="pillar-card">
+                    <div class="pillar-number">06</div>
+                    <h3 class="pillar-title">Entrega e Resultados</h3>
+                    <p class="pillar-description">Primeiros resultados reais, provas e evolução contínua.</p>
+                </div>
+                <div class="pillar-card">
+                    <div class="pillar-number">07</div>
+                    <h3 class="pillar-title">Recorrência e Ascensão</h3>
+                    <p class="pillar-description">Construção de estabilidade, crescimento e escala.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRODUTOS -->
+    <section id="produtos">
+        <div class="container">
+            <h2 class="section-title">Produtos do Ecossistema INVICTOR</h2>
+            <div class="products-grid">
+                <div class="product-card">
+                    <span class="product-badge">Entrada</span>
+                    <h3 class="product-title">O Diário da Queda</h3>
+                    <p class="product-description">
+                        Conteúdo profundo de reconstrução emocional e mental. Ideal para quem está no fundo do poço e precisa reencontrar identidade e clareza.
+                    </p>
+                    <a href="https://chat.whatsapp.com/DG09IPtYYhbDM5P0ssggKt" target="_blank" class="cta-button">Saiba mais</a>
+                </div>
+                <div class="product-card">
+                    <span class="product-badge">Renda Rápida</span>
+                    <h3 class="product-title">Primeira Oferta Validada em 7 Dias</h3>
+                    <p class="product-description">
+                        Para quem precisa gerar renda real rapidamente, com estrutura simples e validada.
+                    </p>
+                    <a href="https://chat.whatsapp.com/DG09IPtYYhbDM5P0ssggKt" target="_blank" class="cta-button">Saiba mais</a>
+                </div>
+                <div class="product-card">
+                    <span class="product-badge">Método Completo</span>
+                    <h3 class="product-title">Mentoria INVICTOR</h3>
+                    <p class="product-description">
+                        Acompanhamento em grupo, método completo, desafios práticos, comunidade e suporte.
+                    </p>
+                    <a href="https://chat.whatsapp.com/DG09IPtYYhbDM5P0ssggKt" target="_blank" class="cta-button">Saiba mais</a>
+                </div>
+                <div class="product-card">
+                    <span class="product-badge">Premium</span>
+                    <h3 class="product-title">INVICTOR PRIME</h3>
+                    <p class="product-description">
+                        Mentoria premium, acompanhamento mais próximo, estratégia personalizada e aceleração.
+                    </p>
+                    <a href="https://chat.whatsapp.com/DG09IPtYYhbDM5P0ssggKt" target="_blank" class="cta-button">Saiba mais</a>
+                </div>
+                <div class="product-card">
+                    <span class="product-badge">High Ticket</span>
+                    <h3 class="product-title">Mastermind INVICTOR</h3>
+                    <p class="product-description">
+                        Ambiente de alto nível, empresários e empreendedores comprometidos, visão de longo prazo e decisões estratégicas. Produto high ticket.
+                    </p>
+                    <a href="https://chat.whatsapp.com/DG09IPtYYhbDM5P0ssggKt" target="_blank" class="cta-button">Saiba mais</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RESULTADOS -->
+    <section id="resultados">
+        <div class="container">
+            <h2 class="section-title">O que muda depois do INVICTOR</h2>
+            <div class="results-grid">
+                <div class="result-item">
+                    <div class="result-icon">🧠</div>
+                    <p class="result-text">Clareza Mental</p>
+                </div>
+                <div class="result-item">
+                    <div class="result-icon">💎</div>
+                    <p class="result-text">Identidade Fortalecida</p>
+                </div>
+                <div class="result-item">
+                    <div class="result-icon">📊</div>
+                    <p class="result-text">Organização Financeira</p>
+                </div>
+                <div class="result-item">
+                    <div class="result-icon">⚡</div>
+                    <p class="result-text">Disciplina e Rotina</p>
+                </div>
+                <div class="result-item">
+                    <div class="result-icon">💰</div>
+                    <p class="result-text">Primeiras Vendas Reais</p>
+                </div>
+                <div class="result-item">
+                    <div class="result-icon">🔥</div>
+                    <p class="result-text">Confiança Restaurada</p>
+                </div>
+                <div class="result-item">
+                    <div class="result-icon">🎯</div>
+                    <p class="result-text">Visão de Futuro</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- DEPOIMENTOS -->
+    <section id="depoimentos">
+        <div class="container">
+            <h2 class="section-title">Transformações Reais</h2>
+            <p class="section-subtitle">Histórias de quem decidiu voltar ao jogo</p>
+            <div class="testimonials-grid">
+                <div class="testimonial-card">
+                    <p class="testimonial-text">
+                        "Eu estava completamente perdido financeiramente e emocionalmente. O Método INVICTOR me deu estrutura e clareza para recomeçar. Hoje já fiz minhas primeiras vendas e resgatei minha confiança."
+                    </p>
+                    <p class="testimonial-author">— Carlos M., Empresário</p>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">
+                        "Não é mais um curso vazio de promessas. É método real, aplicável e acompanhamento verdadeiro. Senti que finalmente encontrei um caminho sustentável."
+                    </p>
+                    <p class="testimonial-author">— Fernanda S., Consultora</p>
+                </div>
+                <div class="testimonial-card">
+                    <p class="testimonial-text">
+                        "Depois de quebrar, achei que nunca mais conseguiria voltar. O INVICTOR me mostrou que ainda havia caminho. Hoje estou reconstruindo com disciplina e propósito."
+                    </p>
+                    <p class="testimonial-author">— Ricardo P., Empreendedor</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- POR QUE FUNCIONA -->
+    <section id="porque">
+        <div class="container">
+            <h2 class="section-title">Por que funciona</h2>
+            <div class="about-content" style="text-align: center; font-size: 1.3rem;">
+                <p>Porque foi criado por quem caiu.</p>
+                <p>Porque respeita o tempo do processo.</p>
+                <p>Porque une mente, ação e estrutura.</p>
+                <p><strong>Porque não promete atalhos, mas entrega caminho.</strong></p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+        <div class="container">
+            <h2 class="section-title">Perguntas Frequentes</h2>
+            <div class="faq-container">
+                <div class="faq-item">
+                    <div class="faq-question">Quanto custa o Método INVICTOR?</div>
+                    <div class="faq-answer">
+                        O investimento varia de acordo com o produto escolhido. Temos desde produtos de entrada como "O Diário da Queda" até mentorias premium e o Mastermind INVICTOR. Entre em contato pelo grupo do WhatsApp para conhecer os valores e condições especiais.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Quanto tempo leva para ver resultados?</div>
+                    <div class="faq-answer">
+                        Os primeiros resultados internos (clareza, organização, identidade) acontecem nas primeiras semanas. Resultados financeiros começam a aparecer entre 30 e 90 dias, dependendo do seu ponto de partida e dedicação ao método.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Preciso ter experiência em vendas ou negócios?</div>
+                    <div class="faq-answer">
+                        Não. O método foi criado para pessoas em reconstrução, independente do nível de experiência. Ensinamos desde a base: identidade, organização, oferta e conversão.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Como funciona o acompanhamento?</div>
+                    <div class="faq-answer">
+                        Depende do produto escolhido. Nas mentorias há aulas, desafios práticos, grupo de suporte e encontros ao vivo. No INVICTOR PRIME e no Mastermind, o acompanhamento é mais próximo e personalizado.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">O método funciona para quem está endividado?</div>
+                    <div class="faq-answer">
+                        Sim. Muitos dos nossos alunos começaram endividados. O método ensina a organizar o fluxo de caixa, criar ofertas validadas e gerar renda de forma ética e sustentável, permitindo a reconstrução financeira gradual.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Qual a diferença entre os produtos?</div>
+                    <div class="faq-answer">
+                        O Diário da Queda é focado em reconstrução emocional e mental. A Primeira Oferta Validada é para gerar renda rápida. A Mentoria INVICTOR é o método completo em grupo. O INVICTOR PRIME é acompanhamento premium. O Mastermind é para empresários que buscam alto nível estratégico.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Posso começar mesmo sem dinheiro?</div>
+                    <div class="faq-answer">
+                        Sim. O Grupo INVICTOR no WhatsApp é gratuito e já oferece valor real. Para os produtos pagos, oferecemos condições facilitadas para quem está em reconstrução. O importante é a decisão de voltar ao jogo.
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Como sei qual produto é ideal para mim?</div>
+                    <div class="faq-answer">
+                        Entre no Grupo INVICTOR e converse diretamente com o Wanderson. Ele vai entender seu momento e indicar o melhor caminho. O diagnóstico é personalizado.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- COMUNIDADE -->
+    <section id="comunidade" class="community-section">
+        <div class="container">
+            <div class="community-content">
+                <h2 class="section-title">A porta de entrada para quem decidiu voltar ao jogo</h2>
+                <p style="font-size: 1.3rem; line-height: 2; margin: 2rem 0;">
+                    Antes de qualquer produto, antes de qualquer mentoria, existe uma coisa que muda tudo: <strong>ambiente</strong>.
+                </p>
+                <p style="font-size: 1.2rem; line-height: 1.9; margin: 2rem 0;">
+                    O <strong>Grupo INVICTOR | De Volta ao Jogo</strong> é o espaço onde empreendedores, profissionais e pessoas em reconstrução se conectam para trocar visão, clareza e direção.
+                </p>
+                <p style="font-size: 1.2rem; line-height: 1.9; margin: 2rem 0;">
+                    Não é grupo de spam. Não é grupo de promessa vazia. É um ambiente de mentalidade, recomeço e movimento.
+                </p>
+                
+                <ul class="community-benefits">
+                    <li>Conteúdos exclusivos sobre mentalidade e negócios</li>
+                    <li>Reflexões práticas para quem está reconstruindo a vida</li>
+                    <li>Convites para encontros, reuniões e diagnósticos</li>
+                    <li>Avisos antecipados sobre mentorias e vagas</li>
+                    <li>Pessoas reais passando pelo mesmo processo que você</li>
+                </ul>
+
+                <p style="font-size: 1.2rem; line-height: 1.9; margin: 3rem 0;">
+                    Se você sente que está sozinho, travado ou sem direção, esse grupo é o primeiro passo.
+                </p>
+
+                <a href="https://chat.whatsapp.com/DG09IPtYYhbDM5P0ssggKt" target="_blank" class="cta-button" style="font-size: 1.2rem; padding: 25px 60px;">
+                    📱 Entre no grupo INVICTOR agora
+                </a>
+
+                <p class="quote" style="margin-top: 4rem; font-size: 1.5rem;">
+                    Você não precisa caminhar sozinho.<br>
+                    Enquanto há vida, há caminho.<br>
+                    E o caminho começa com a decisão de entrar no ambiente certo.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOCIAL -->
+    <section class="social-section">
+        <div class="container">
+            <h2 class="section-title" style="margin-bottom: 2rem;">Siga a jornada</h2>
+            <p style="font-size: 1.2rem; margin-bottom: 2rem; opacity: 0.9;">
+                Acompanhe conteúdos diários sobre reconstrução, mentalidade e negócios
+            </p>
+            <a href="https://www.instagram.com/wandersonnogueiraoficial" target="_blank" class="social-link">
+                📱 @wandersonnogueiraoficial
+            </a>
+        </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="final-cta" id="contato">
+        <div class="container">
+            <h2>Você está vivo. Ainda há caminho.</h2>
+            <p>
+                Se você chegou até aqui, não é por acaso. Talvez você esteja cansado de tentar sozinho. Talvez esteja na hora de parar de sobreviver e começar a construir.
+            </p>
+            <p style="font-size: 1.5rem; color: var(--gold); margin: 3rem 0;">
+                O Método INVICTOR está pronto.<br>
+                A decisão é sua.
+            </p>
+            <div>
+                <a href="https://chat.whatsapp.com/DG09IPtYYhbDM5P0ssggKt" target="_blank" class="cta-button" style="font-size: 1.3rem; padding: 25px 60px;">
+                    Entrar para o Método INVICTOR
+                </a>
+                <a href="https://chat.whatsapp.com/DG09IPtYYhbDM5P0ssggKt" target="_blank" class="cta-button secondary" style="font-size: 1.3rem; padding: 25px 60px;">
+                    Quero voltar ao jogo agora
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>INVICTOR</h3>
+                <p style="opacity: 0.8; line-height: 1.8;">
+                    Método de Superação, Construção e Ascensão para quem decidiu voltar ao jogo.
+                </p>
+                <p style="margin-top: 20px; color: var(--gold); font-style: italic;">
+                    Enquanto há vida, há caminho.
+                </p>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Menu</h3>
+                <ul>
+                    <li><a href="#sobre">Sobre</a></li>
+                    <li><a href="#metodo">O Método</a></li>
+                    <li><a href="#pilares">Pilares</a></li>
+                    <li><a href="#produtos">Produtos</a></li>
+                    <li><a href="#depoimentos">Depoimentos</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Produtos</h3>
+                <ul>
+                    <li><a href="#produtos">O Diário da Queda</a></li>
+                    <li><a href="#produtos">Primeira Oferta em 7 Dias</a></li>
+                    <li><a href="#produtos">Mentoria INVICTOR</a></li>
+                    <li><a href="#produtos">INVICTOR PRIME</a></li>
+                    <li><a href="#produtos">Mastermind INVICTOR</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Contato</h3>
+                <ul>
+                    <li><a href="https://chat.whatsapp.com/DG09IPtYYhbDM5P0ssggKt" target="_blank">Grupo WhatsApp</a></li>
+                    <li><a href="https://www.instagram.com/wandersonnogueiraoficial" target="_blank">Instagram</a></li>
+                    <li><a href="mailto:contato@metodoinvictor.com">Email</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <div class="container">
+                <p>© 2025 Método INVICTOR - Wanderson Lucas Nogueira</p>
+                <p style="margin-top: 10px;">Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- BACK TO TOP BUTTON -->
+    <button class="back-to-top" id="backToTop">↑</button>
+
+    <script>
+        // Loading Screen
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                document.getElementById('loadingScreen').classList.add('hidden');
+            }, 1500);
+        });
+
+        // Navigation Scroll Effect
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 100) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile Menu Toggle
+        const mobileToggle = document.getElementById('mobileToggle');
+        const navMenu = document.getElementById('navMenu');
+
+        mobileToggle.addEventListener('click', function() {
+            this.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-menu a').forEach(link => {
+            link.addEventListener('click', function() {
+                mobileToggle.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+
+        // Smooth scroll for internal links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    const offsetTop = target.offsetTop - 80;
+                    window.scrollTo({
+                        top: offsetTop,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // FAQ Accordion
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', function() {
+                const faqItem = this.parentElement;
+                const isActive = faqItem.classList.contains('active');
+                
+                // Close all FAQ items
+                document.querySelectorAll('.faq-item').forEach(item => {
+                    item.classList.remove('active');
+                });
+                
+                // Open clicked item if it wasn't active
+                if (!isActive) {
+                    faqItem.classList.add('active');
+                }
+            });
+        });
+
+        // Intersection Observer for animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        // Apply animation to cards and elements
+        document.querySelectorAll('.pillar-card, .product-card, .target-item, .result-item, .testimonial-card, .faq-item, .stat-item').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            el.style.transition = 'all 0.6s ease';
+            observer.observe(el);
+        });
+
+        // Hero parallax effect
+        window.addEventListener('scroll', function() {
+            const scrolled = window.pageYOffset;
+            const hero = document.querySelector('.hero-content');
+            if (hero && scrolled < window.innerHeight) {
+                hero.style.transform = `translateY(${scrolled * 0.3}px)`;
+                hero.style.opacity = 1 - (scrolled / 700);
+            }
+        });
+
+        // Animate pillar numbers
+        function animateNumber(element) {
+            const target = parseInt(element.textContent);
+            let current = 1;
+            const duration = 1000;
+            const stepTime = duration / target;
+
+            const timer = setInterval(() => {
+                current += 1;
+                if (current <= target) {
+                    element.textContent = String(current).padStart(2, '0');
+                } else {
+                    clearInterval(timer);
+                }
+            }, stepTime);
+        }
+
+        const numberObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateNumber(entry.target);
+                    numberObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelectorAll('.pillar-number').forEach(num => {
+            numberObserver.observe(num);
+        });
+
+        // Animate stat numbers
+        function animateStatNumber(element) {
+            const text = element.textContent;
+            if (text === '∞') return;
+            
+            const hasPercent = text.includes('%');
+            const target = parseInt(text);
+            let current = 0;
+            const duration = 2000;
+            const increment = target / (duration / 16);
+
+            const timer = setInterval(() => {
+                current += increment;
+                if (current < target) {
+                    element.textContent = Math.floor(current) + (hasPercent ? '%' : '');
+                } else {
+                    element.textContent = target + (hasPercent ? '%' : '');
+                    clearInterval(timer);
+                }
+            }, 16);
+        }
+
+        const statObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    animateStatNumber(entry.target);
+                    statObserver.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        document.querySelectorAll('.stat-number').forEach(num => {
+            statObserver.observe(num);
+        });
+
+        // Back to top button
+        const backToTop = document.getElementById('backToTop');
+
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 500) {
+                backToTop.classList.add('visible');
+            } else {
+                backToTop.classList.remove('visible');
+            }
+        });
+
+        backToTop.addEventListener('click', function() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        //​​​​​​​​​​​​​​​​
+        // Prevent double-click on CTAs
+        document.querySelectorAll('.cta-button').forEach(button => {
+            button.addEventListener('click', function() {
+                this.style.pointerEvents = 'none';
+                setTimeout(() => {
+                    this.style.pointerEvents = 'auto';
+                }, 2000);
+            });
+        });
+
+        // Add hover effect to CTAs
+        document.querySelectorAll('.cta-button').forEach(button => {
+            button.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-3px) scale(1.02)';
+            });
+            
+            button.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+
+        // Dynamic year in footer
+        const currentYear = new Date().getFullYear();
+        if (currentYear > 2025) {
+            document.querySelector('.footer-bottom p').innerHTML = 
+                `© 2025-${currentYear} Método INVICTOR - Wanderson Lucas Nogueira`;
+        }
+
+        // Track scroll depth for analytics
+        let maxScroll = 0;
+        window.addEventListener('scroll', function() {
+            const scrollPercent = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+            if (scrollPercent > maxScroll) {
+                maxScroll = Math.floor(scrollPercent);
+                
+                // You can integrate analytics here
+                if (maxScroll === 25 || maxScroll === 50 || maxScroll === 75 || maxScroll === 100) {
+                    console.log(`Scroll depth: ${maxScroll}%`);
+                    // Example: gtag('event', 'scroll', { 'scroll_depth': maxScroll });
+                }
+            }
+        });
+
+        // Add pulse animation to primary CTAs
+        function pulseEffect() {
+            const primaryCTAs = document.querySelectorAll('.hero .cta-button:not(.secondary)');
+            primaryCTAs.forEach(cta => {
+                cta.style.animation = 'none';
+                setTimeout(() => {
+                    cta.style.animation = 'pulse-gold 2s ease-in-out';
+                }, 10);
+            });
+        }
+
+        // Pulse every 10 seconds
+        setInterval(pulseEffect, 10000);
+
+        // Console easter egg
+        console.log('%c🔥 INVICTOR 🔥', 'font-size: 30px; font-weight: bold; color: #d4af37; text-shadow: 0 0 10px rgba(212,175,55,0.5);');
+        console.log('%cEnquanto há vida, há caminho.', 'font-size: 16px; color: #d4af37; font-style: italic; margin-top: 10px;');
+        console.log('%cSe você está lendo isso, você tem a mentalidade de quem vai longe.', 'font-size: 14px; color: #fff; margin-top: 10px;');
+        console.log('%c\nDesenvolvido com propósito para quem decidiu voltar ao jogo.', 'font-size: 12px; color: #666; margin-top: 20px;');
+
+        // Performance optimization: Lazy load images (if you add images later)
+        if ('IntersectionObserver' in window) {
+            const imageObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const img = entry.target;
+                        img.src = img.dataset.src;
+                        img.classList.remove('lazy');
+                        imageObserver.unobserve(img);
+                    }
+                });
+            });
+
+            document.querySelectorAll('img.lazy').forEach(img => {
+                imageObserver.observe(img);
+            });
+        }
+
+        // Add active state to navigation based on scroll position
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-menu a[href^="#"]');
+
+        function updateActiveNav() {
+            const scrollY = window.pageYOffset;
+
+            sections.forEach(section => {
+                const sectionHeight = section.offsetHeight;
+                const sectionTop = section.offsetTop - 100;
+                const sectionId = section.getAttribute('id');
+
+                if (scrollY > sectionTop && scrollY <= sectionTop + sectionHeight) {
+                    navLinks.forEach(link => {
+                        link.classList.remove('active');
+                        if (link.getAttribute('href') === `#${sectionId}`) {
+                            link.style.color = 'var(--gold)';
+                        } else {
+                            link.style.color = '';
+                        }
+                    });
+                }
+            });
+        }
+
+        window.addEventListener('scroll', updateActiveNav);
+
+        // Add copy protection (optional - can be removed if you want people to copy)
+        document.addEventListener('contextmenu', function(e) {
+            // Allow right-click on links
+            if (e.target.tagName === 'A') {
+                return true;
+            }
+            // Disable right-click elsewhere (optional)
+            // e.preventDefault();
+        });
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            // Press 'C' to go to community section
+            if (e.key === 'c' || e.key === 'C') {
+                if (!e.ctrlKey && !e.metaKey) {
+                    document.getElementById('comunidade')?.scrollIntoView({ behavior: 'smooth' });
+                }
+            }
+            
+            // Press 'P' to go to products section
+            if (e.key === 'p' || e.key === 'P') {
+                if (!e.ctrlKey && !e.metaKey) {
+                    document.getElementById('produtos')?.scrollIntoView({ behavior: 'smooth' });
+                }
+            }
+
+            // Press ESC to close mobile menu
+            if (e.key === 'Escape') {
+                mobileToggle.classList.remove('active');
+                navMenu.classList.remove('active');
+            }
+
+            // Press Home to scroll to top
+            if (e.key === 'Home') {
+                e.preventDefault();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        });
+
+        // Track CTA clicks for analytics
+        document.querySelectorAll('.cta-button').forEach(button => {
+            button.addEventListener('click', function(e) {
+                const buttonText = this.textContent.trim();
+                const buttonLocation = this.closest('section')?.id || 'unknown';
+                
+                console.log(`CTA Click: "${buttonText}" from section: ${buttonLocation}`);
+                // Example: gtag('event', 'cta_click', { 'button_text': buttonText, 'location': buttonLocation });
+            });
+        });
+
+        // Add exit intent popup (shows when user is about to leave)
+        let exitIntentShown = false;
+
+        document.addEventListener('mouseleave', function(e) {
+            if (e.clientY < 10 && !exitIntentShown && window.scrollY > 500) {
+                exitIntentShown = true;
+                
+                // You can show a modal here or trigger a special offer
+                console.log('Exit intent detected - User is about to leave');
+                
+                // Example: Show a subtle message
+                if (confirm('Antes de sair... Você já entrou no Grupo INVICTOR? É gratuito e pode ser o primeiro passo da sua transformação.')) {
+                    window.open('https://chat.whatsapp.com/DG09IPtYYhbDM5P0ssggKt', '_blank');
+                }
+            }
+        });
+
+        // Auto-scroll indicator fade out
+        const scrollIndicator = document.querySelector('.scroll-indicator');
+        if (scrollIndicator) {
+            window.addEventListener('scroll', function() {
+                if (window.scrollY > 200) {
+                    scrollIndicator.style.opacity = '0';
+                    scrollIndicator.style.pointerEvents = 'none';
+                } else {
+                    scrollIndicator.style.opacity = '1';
+                    scrollIndicator.style.pointerEvents = 'auto';
+                }
+            });
+        }
+
+        // Testimonials carousel auto-rotation (if needed in future)
+        function rotateTestimonials() {
+            const testimonials = document.querySelectorAll('.testimonial-card');
+            let currentIndex = 0;
+
+            setInterval(() => {
+                testimonials.forEach((testimonial, index) => {
+                    if (index === currentIndex) {
+                        testimonial.style.transform = 'scale(1.05)';
+                        testimonial.style.borderColor = 'var(--gold)';
+                    } else {
+                        testimonial.style.transform = 'scale(1)';
+                        testimonial.style.borderColor = 'transparent';
+                    }
+                });
+
+                currentIndex = (currentIndex + 1) % testimonials.length;
+            }, 5000);
+        }
+
+        // Uncomment to enable testimonial rotation
+        // rotateTestimonials();
+
+        // Add touch swipe support for mobile
+        let touchStartX = 0;
+        let touchEndX = 0;
+
+        document.addEventListener('touchstart', function(e) {
+            touchStartX = e.changedTouches[0].screenX;
+        });
+
+        document.addEventListener('touchend', function(e) {
+            touchEndX = e.changedTouches[0].screenX;
+            handleSwipe();
+        });
+
+        function handleSwipe() {
+            const swipeThreshold = 100;
+            
+            if (touchEndX < touchStartX - swipeThreshold) {
+                // Swiped left - could navigate to next section
+                console.log('Swiped left');
+            }
+            
+            if (touchEndX > touchStartX + swipeThreshold) {
+                // Swiped right - could navigate to previous section
+                console.log('Swiped right');
+            }
+        }
+
+        // Session tracking
+        const sessionStart = new Date().getTime();
+        const sessionData = {
+            startTime: sessionStart,
+            pageViews: 1,
+            scrollDepth: 0,
+            ctaClicks: 0,
+            timeOnPage: 0
+        };
+
+        // Update session data periodically
+        setInterval(() => {
+            sessionData.timeOnPage = Math.floor((new Date().getTime() - sessionStart) / 1000);
+            sessionData.scrollDepth = Math.max(sessionData.scrollDepth, maxScroll);
+            
+            // Log session data (could be sent to analytics)
+            console.log('Session Data:', sessionData);
+        }, 30000); // Every 30 seconds
+
+        // Before page unload
+        window.addEventListener('beforeunload', function() {
+            sessionData.timeOnPage = Math.floor((new Date().getTime() - sessionStart) / 1000);
+            console.log('Final Session Data:', sessionData);
+            // Here you would send to your analytics service
+        });
+
+        // Initialize everything on DOM ready
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('INVICTOR website loaded successfully');
+            
+            // Add any initialization code here
+            
+            // Example: Initialize third-party scripts
+            // initializeGoogleAnalytics();
+            // initializeFacebookPixel();
+            // initializeHotjar();
+        });
+
+        // Utility function for future integrations
+        function sendToAnalytics(event, data) {
+            // Google Analytics
+            if (typeof gtag !== 'undefined') {
+                gtag('event', event, data);
+            }
+            
+            // Facebook Pixel
+            if (typeof fbq !== 'undefined') {
+                fbq('track', event, data);
+            }
+            
+            // Console log for development
+            console.log('Analytics Event:', event, data);
+        }
+
+        // Example usage:
+        // sendToAnalytics('page_view', { page_title: 'INVICTOR Home' });
+
+        // Add smooth reveal animation for hero on load
+        window.addEventListener('load', function() {
+            const heroContent = document.querySelector('.hero-content');
+            if (heroContent) {
+                heroContent.style.opacity = '0';
+                heroContent.style.transform = 'translateY(50px)';
+                
+                setTimeout(() => {
+                    heroContent.style.transition = 'all 1s ease';
+                    heroContent.style.opacity = '1';
+                    heroContent.style.transform = 'translateY(0)';
+                }, 100);
+            }
+        });
+
+        // Print greeting for developers
+        setTimeout(() => {
+            console.log('%c\n💼 Desenvolvedor interessado no INVICTOR?', 'font-size: 14px; font-weight: bold; color: #d4af37;');
+            console.log('%cVisite nosso grupo e conheça mais sobre o método:', 'font-size: 12px; color: #fff;');
+            console.log('%chttps://chat.whatsapp.com/DG09IPtYYhbDM5P0ssggKt', 'font-size: 12px; color: #d4af37; text-decoration: underline;');
+        }, 3000);
+
+        // Performance monitoring
+        if ('PerformanceObserver' in window) {
+            try {
+                const perfObserver = new PerformanceObserver((list) => {
+                    for (const entry of list.getEntries()) {
+                        if (entry.entryType === 'navigation') {
+                            console.log('Page Load Time:', entry.loadEventEnd - entry.fetchStart, 'ms');
+                        }
+                    }
+                });
+                
+                perfObserver.observe({ entryTypes: ['navigation'] });
+            } catch (e) {
+                console.log('Performance monitoring not available');
+            }
+        }
+
+        // Service Worker registration (for PWA - optional)
+        if ('serviceWorker' in navigator) {
+            // Uncomment to enable PWA features
+            // navigator.serviceWorker.register('/sw.js')
+            //     .then(reg => console.log('Service Worker registered'))
+            //     .catch(err => console.log('Service Worker registration failed'));
+        }
+
+        // Accessibility improvements
+        document.querySelectorAll('.cta-button, .social-link, .nav-menu a').forEach(element => {
+            // Add aria-labels if needed
+            if (!element.getAttribute('aria-label')) {
+                element.setAttribute('aria-label', element.textContent.trim());
+            }
+        });
+
+        // Add keyboard navigation for FAQ
+        document.querySelectorAll('.faq-question').forEach((question, index) => {
+            question.setAttribute('tabindex', '0');
+            question.setAttribute('role', 'button');
+            question.setAttribute('aria-expanded', 'false');
+            
+            question.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    this.click();
+                    const isExpanded = this.parentElement.classList.contains('active');
+                    this.setAttribute('aria-expanded', isExpanded);
+                }
+            });
+        });
+
+        // Reduce motion for users who prefer it
+        const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        
+        if (prefersReducedMotion.matches) {
+            document.querySelectorAll('*').forEach(element => {
+                element.style.animation = 'none';
+                element.style.transition = 'none';
+            });
+        }
+
+        // Final message
+        console.log('%c\n✅ Site INVICTOR totalmente carregado e otimizado!', 'font-size: 12px; font-weight: bold; color: #00ff00;');
+        console.log('%c\n🚀 Pronto para converter visitantes em membros do método.', 'font-size: 11px; color: #d4af37;');
+    </script>
+
+</body>
+</html>
